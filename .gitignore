@@ -1,0 +1,9 @@
+# 生成物：每次跑 node main.ts 都会重新生成，不用进仓库
+out/
+# 打包出来的对话记录：提交时由 kit CLI 直接上传，不进仓库
+transcripts.tar.gz
+# 钱包和密钥：绝对不要进仓库
+wallet.json
+*keypair*.json
+.env
+.DS_Store

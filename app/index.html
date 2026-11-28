@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安家记账 · 家庭预算管家</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">安</div>
+      <div>
+        <div class="logo-name">安家记账</div>
+        <div class="logo-sub">家庭预算管家</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">🏠</span>总览</button>
+      <button class="nav-item" data-view="ledger"><span class="nav-icon">📒</span>记账</button>
+      <button class="nav-item" data-view="budgets"><span class="nav-icon">🎯</span>预算</button>
+      <button class="nav-item" data-view="bills"><span class="nav-icon">🧾</span>账单</button>
+      <button class="nav-item" data-view="goals"><span class="nav-icon">🌱</span>目标</button>
+      <button class="nav-item" data-view="accounts"><span class="nav-icon">💳</span>账户</button>
+      <button class="nav-item" data-view="reports"><span class="nav-icon">📊</span>报表</button>
+    </nav>
+    <div class="side-card">
+      <div class="side-card-title">本月储蓄率</div>
+      <div class="side-card-big" id="side-saving-rate">—</div>
+      <div class="side-card-note" id="side-saving-note">—</div>
+      <div class="progress"><div class="progress-fill" id="side-saving-bar" style="width:0%"></div></div>
+    </div>
+    <div class="side-foot">数据只保存在这台设备上<br>离线也能用 · 不用注册</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">总览</h1>
+        <p class="page-sub" id="page-sub">陈家 · 2026年11月 · 一眼看清这个月钱的去向</p>
+      </div>
+      <div class="top-actions">
+        <select id="month-select" class="month-select" aria-label="选择月份">
+          <option value="2026-11" selected>2026年11月</option>
+          <option value="2026-10">2026年10月</option>
+        </select>
+        <button class="btn btn-primary" id="btn-add-top">＋ 记一笔</button>
+      </div>
+    </header>
+
+    <!-- 总览 -->
+    <section class="view active" id="view-dashboard">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">本月结余</div>
+          <div class="stat-value" id="stat-balance">¥0</div>
+          <div class="stat-note">收入 − 支出</div>
+        </div>
+        <div class="stat-card stat-income">
+          <div class="stat-label">本月收入</div>
+          <div class="stat-value" id="stat-income">¥0</div>
+          <div class="stat-note" id="stat-income-note">—</div>
+        </div>
+        <div class="stat-card stat-expense">
+          <div class="stat-label">本月支出</div>
+          <div class="stat-value" id="stat-expense">¥0</div>
+          <div class="stat-note" id="stat-expense-note">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">总资产</div>
+          <div class="stat-value" id="stat-assets">¥0</div>
+          <div class="stat-note">4 个账户合计</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>本月收支走势</h2>
+            <span class="card-tag">按周</span>
+          </div>
+          <div id="weekly-chart" class="chart"></div>
+          <div class="legend"><span><i class="dot dot-income"></i>收入</span><span><i class="dot dot-expense"></i>支出</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>预算执行情况</h2>
+            <button class="link-btn" data-goto="budgets">全部预算 →</button>
+          </div>
+          <div id="budget-preview"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>待付账单</h2>
+            <button class="link-btn" data-goto="bills">全部账单 →</button>
+          </div>
+          <div id="due-bills"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>最近记账</h2>
+            <button class="link-btn" data-goto="ledger">全部流水 →</button>
+          </div>
+          <div id="recent-tx"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 记账 -->
+    <section class="view" id="view-ledger">
+      <div class="card">
+        <div class="card-head"><h2>记一笔</h2><span class="card-tag">保存后立刻更新全部数据</span></div>
+        <form id="tx-form" class="form-grid">
+          <label>类型
+            <select id="tx-type"><option value="expense">支出</option><option value="income">收入</option></select>
+          </label>
+          <label>金额（元）
+            <input id="tx-amount" type="number" min="0.01" step="0.01" placeholder="例如 128" required>
+          </label>
+          <label>分类
+            <select id="tx-category"></select>
+          </label>
+          <label>账户
+            <select id="tx-account"></select>
+          </label>
+          <label>日期
+            <input id="tx-date" type="date" value="2026-11-28" required>
+          </label>
+          <label>备注
+            <input id="tx-note" type="text" placeholder="例如：周末超市采购" maxlength="30">
+          </label>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">保存这笔</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>本月流水</h2>
+          <div class="filter-row">
+            <select id="filter-type" class="filter-select"><option value="all">全部</option><option value="income">只看收入</option><option value="expense">只看支出</option></select>
+            <select id="filter-cat" class="filter-select"><option value="all">全部分类</option></select>
+          </div>
+        </div>
+        <div id="tx-list" class="tx-list"></div>
+      </div>
+    </section>
+
+    <!-- 预算 -->
+    <section class="view" id="view-budgets">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">本月预算总额</div><div class="stat-value" id="budget-total">¥0</div><div class="stat-note">8 个分类</div></div>
+        <div class="stat-card"><div class="stat-label">已花</div><div class="stat-value" id="budget-spent">¥0</div><div class="stat-note" id="budget-spent-note">—</div></div>
+        <div class="stat-card"><div class="stat-label">还剩</div><div class="stat-value" id="budget-left">¥0</div><div class="stat-note">月底前可用</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>分类预算</h2><span class="card-tag">点“调整”可改金额</span></div>
+        <div id="budget-list" class="budget-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>新增预算分类</h2></div>
+        <form id="budget-form" class="form-grid">
+          <label>分类名称<input id="budget-name" type="text" placeholder="例如：宠物" maxlength="8" required></label>
+          <label>每月预算（元）<input id="budget-amount" type="number" min="1" step="1" placeholder="例如 300" required></label>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">添加预算</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 账单 -->
+    <section class="view" id="view-bills">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">本月待付</div><div class="stat-value" id="bills-due-amount">¥0</div><div class="stat-note" id="bills-due-count">—</div></div>
+        <div class="stat-card"><div class="stat-label">本月已付</div><div class="stat-value" id="bills-paid-amount">¥0</div><div class="stat-note" id="bills-paid-count">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>账单清单</h2><span class="card-tag">点“标记已付”会同步记一笔支出</span></div>
+        <div id="bill-list" class="bill-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>新增账单</h2></div>
+        <form id="bill-form" class="form-grid">
+          <label>账单名称<input id="bill-name" type="text" placeholder="例如：宽带费" maxlength="12" required></label>
+          <label>金额（元）<input id="bill-amount" type="number" min="0.01" step="0.01" placeholder="例如 129" required></label>
+          <label>每月几号扣款<input id="bill-day" type="number" min="1" max="28" placeholder="例如 8" required></label>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">添加账单</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 目标 -->
+    <section class="view" id="view-goals">
+      <div class="card">
+        <div class="card-head"><h2>储蓄目标</h2><span class="card-tag">存入会从工资卡转出，不算支出</span></div>
+        <div id="goal-list" class="goal-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>新建目标</h2></div>
+        <form id="goal-form" class="form-grid">
+          <label>目标名称<input id="goal-name" type="text" placeholder="例如：换一台新冰箱" maxlength="12" required></label>
+          <label>目标金额（元）<input id="goal-target" type="number" min="1" step="1" placeholder="例如 8000" required></label>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">创建目标</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 账户 -->
+    <section class="view" id="view-accounts">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">总资产</div><div class="stat-value" id="accounts-total">¥0</div><div class="stat-note">4 个账户合计</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>我的账户</h2><span class="card-tag">余额随记账自动变化</span></div>
+        <div id="account-list" class="account-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>账户流水</h2></div>
+        <div class="filter-row" style="margin-bottom:12px"><select id="account-filter" class="filter-select"></select></div>
+        <div id="account-tx-list" class="tx-list"></div>
+      </div>
+    </section>
+
+    <!-- 报表 -->
+    <section class="view" id="view-reports">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">近 6 个月平均月结余</div><div class="stat-value" id="report-avg">¥0</div><div class="stat-note">2026年6月 – 11月</div></div>
+        <div class="stat-card"><div class="stat-label">花得最多的分类</div><div class="stat-value" id="report-top-cat">—</div><div class="stat-note" id="report-top-cat-note">—</div></div>
+        <div class="stat-card"><div class="stat-label">比上个月多花 / 少花</div><div class="stat-value" id="report-diff">—</div><div class="stat-note">本月支出 vs 上月支出</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h2>近 6 个月收支对比</h2><span class="card-tag">单位：元</span></div>
+          <div id="monthly-chart" class="chart"></div>
+          <div class="legend"><span><i class="dot dot-income"></i>收入</span><span><i class="dot dot-expense"></i>支出</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>本月支出构成</h2><span class="card-tag">按分类</span></div>
+          <div class="donut-wrap"><div id="donut"></div><div id="donut-legend" class="donut-legend"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>月度汇总</h2></div>
+        <div id="monthly-table"></div>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <button class="link-btn" id="btn-reset">恢复示例数据</button>
+      <span>·</span><span>安家记账 · 数据保存在浏览器本地，不上传任何服务器</span>
+    </footer>
+  </main>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="dashboard">🏠<span>总览</span></button>
+  <button class="nav-item" data-view="ledger">📒<span>记账</span></button>
+  <button class="nav-item" data-view="budgets">🎯<span>预算</span></button>
+  <button class="nav-item" data-view="bills">🧾<span>账单</span></button>
+  <button class="nav-item" data-view="goals">🌱<span>目标</span></button>
+  <button class="nav-item" data-view="accounts">💳<span>账户</span></button>
+  <button class="nav-item" data-view="reports">📊<span>报表</span></button>
+</nav>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <h3 id="modal-title">调整</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <input id="modal-input" type="number" min="0" step="0.01" inputmode="decimal">
+    <div class="modal-actions">
+      <button class="btn" id="modal-cancel">取消</button>
+      <button class="btn btn-primary" id="modal-ok">确定</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
