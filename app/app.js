@@ -160,15 +160,15 @@
       var cx = padL + gw * i + gw / 2;
       var ih = Math.max(2, g.income / max * plotH);
       var eh = Math.max(2, g.expense / max * plotH);
-      s += '<rect x="' + (cx - bw - 3) + '" y="' + (padT + plotH - ih) + '" width="' + bw + '" height="' + ih + '" rx="4" fill="#177a52"/>';
-      s += '<rect x="' + (cx + 3) + '" y="' + (padT + plotH - eh) + '" width="' + bw + '" height="' + eh + '" rx="4" fill="#e07856"/>';
+      s += '<rect x="' + (cx - bw - 3) + '" y="' + (padT + plotH - ih) + '" width="' + bw + '" height="' + ih + '" rx="4" fill="#00a896"/>';
+      s += '<rect x="' + (cx + 3) + '" y="' + (padT + plotH - eh) + '" width="' + bw + '" height="' + eh + '" rx="4" fill="#ff5a26"/>';
       s += '<text x="' + cx + '" y="' + (H - 8) + '" font-size="12" fill="#6f7d76" text-anchor="middle">' + esc(g.label) + '</text>';
     });
     s += '</svg>';
     return s;
   }
 
-  var DONUT_COLORS = ['#177a52', '#e07856', '#d98a1f', '#5b8dd9', '#8e6fc0', '#3aa6a0', '#c0452f', '#7a9e4b', '#9a8a7a'];
+  var DONUT_COLORS = ['#00a896', '#ff5a26', '#ffb627', '#3e7bfa', '#8b5cf6', '#06b6d4', '#e63946', '#22c55e', '#f97316'];
   function donutSVG(parts, total) {
     var R = 62, C = 2 * Math.PI * R, cx = 90, cy = 90;
     var s = '<svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="支出构成环形图">';
